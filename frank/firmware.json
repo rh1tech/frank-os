@@ -1,0 +1,94 @@
+{
+  "$schema": "https://raw.githubusercontent.com/rh1tech/frank-firmware/main/schema/firmware.schema.json",
+  "schema": 1,
+  "slug": "frank-os",
+  "name": "frank-os",
+  "category": "os",
+  "authors": [
+    "Mikhail Matveev"
+  ],
+  "psram": "optional",
+  "audio": [
+    "I2S"
+  ],
+  "text": {
+    "en": {
+      "excerpt": "A desktop with windows, a mouse, a file manager, a terminal and its own programs, in the style of Windows 95.",
+      "summary": "A desktop with windows, a mouse, a file manager, a terminal and its own programs, in the style of Windows 95.",
+      "history": "When Windows 95 launched in August 1995, the desktop metaphor — taskbar, start menu, draggable windows, modal dialogs — became the consumer interface for two decades of computing. Doing the same thing on an RP2350 is a different problem: 520 KB of SRAM, a 150 MHz Cortex-M33, no MMU, no swap. frank-os was written from scratch to fit those constraints — preemptive multitasking, a window manager, a file manager and a small app suite — while staying recognisable to anyone who grew up double-clicking on icons.",
+      "highlights": [
+        "Windowed desktop on the RP2350 (M2 only); HSTX HDMI 640×480 4bpp / 320×240 8bpp.",
+        "Preemptive multitasking on FreeRTOS; compositor, USB and input run as separate tasks.",
+        "File manager, terminal, taskbar, start menu, alt-tab, modal dialogs.",
+        "PS/2 keyboard and mouse plus USB HID keyboard and mouse.",
+        "I2S audio output.",
+        "PSRAM optional — used for ELF apps when present."
+      ]
+    },
+    "ru": {
+      "excerpt": "Рабочий стол в духе Windows 95: окна, мышь, файловый менеджер, терминал и свои программы.",
+      "summary": "Рабочий стол в духе Windows 95: окна, мышь, файловый менеджер, терминал и свои программы.",
+      "history": "Когда в августе 1995 года вышла Windows 95, десктопная метафора — панель задач, меню «Пуск», перетаскиваемые окна, модальные диалоги — стала интерфейсом потребительских компьютеров на двадцать лет вперёд. Сделать то же самое на RP2350 — другая задача: 520 КБ SRAM, 150 МГц Cortex-M33, ни MMU, ни swap-файла. frank-os написана с нуля под эти ограничения — вытесняющая многозадачность, оконный менеджер, файловый менеджер и набор приложений — но при этом остаётся узнаваемой для всех, кто вырос на двойном клике по иконкам.",
+      "highlights": [
+        "Оконный рабочий стол на RP2350 (только M2); HSTX HDMI 640×480 4bpp или 320×240 8bpp.",
+        "Вытесняющая многозадачность на FreeRTOS; композитор, USB и ввод выполняются в отдельных задачах.",
+        "Файловый менеджер, терминал, панель задач, меню «Пуск», alt-tab, модальные диалоги.",
+        "Поддержка PS/2-клавиатуры и мыши, а также USB HID-клавиатуры и мыши.",
+        "Вывод звука по I2S.",
+        "PSRAM не обязателен; при наличии используется для запуска ELF-приложений."
+      ]
+    },
+    "uk": {
+      "excerpt": "Робочий стіл у дусі Windows 95: вікна, миша, файловий менеджер, термінал і власні програми.",
+      "summary": "Робочий стіл у дусі Windows 95: вікна, миша, файловий менеджер, термінал і власні програми.",
+      "history": "Коли в серпні 1995 року вийшла Windows 95, десктопна метафора — панель задач, меню «Пуск», перетягувані вікна, модальні діалоги — стала інтерфейсом споживчих комп’ютерів на двадцять років уперед. Зробити те саме на RP2350 — інша задача: 520 КБ SRAM, 150 МГц Cortex-M33, ні MMU, ні swap-файлу. frank-os написано з нуля під ці обмеження — витісняюча багатозадачність, віконний менеджер, файловий менеджер та набір застосунків — але при цьому вона залишається впізнаваною для всіх, хто виріс на подвійному кліку по іконках.",
+      "highlights": [
+        "Віконний робочий стіл на RP2350 (лише M2); HSTX HDMI 640×480 4bpp або 320×240 8bpp.",
+        "Витісняюча багатозадачність на FreeRTOS; композитор, USB та ввід виконуються в окремих задачах.",
+        "Файловий менеджер, термінал, панель задач, меню «Пуск», alt-tab, модальні діалоги.",
+        "Підтримка PS/2-клавіатури та миші, а також USB HID-клавіатури та миші.",
+        "Виведення звуку по I2S.",
+        "PSRAM не обов’язковий; за наявності використовується для запуску ELF-застосунків."
+      ]
+    },
+    "be": {
+      "excerpt": "Працоўны стол у духу Windows 95: вокны, мыш, файлавы менеджар, тэрмінал і свае праграмы.",
+      "summary": "Працоўны стол у духу Windows 95: вокны, мыш, файлавы менеджар, тэрмінал і свае праграмы.",
+      "history": "Калі ў жніўні 1995 года выйшла Windows 95, дэсктопная метафара — панэль задач, меню «Пуск», перацягвальныя вокны, мадальныя дыялогі — стала інтэрфейсам спажывецкіх кампутараў на дваццаць гадоў наперад. Зрабіць тое самае на RP2350 — іншая задача: 520 КБ SRAM, 150 МГц Cortex-M33, ні MMU, ні swap-файла. frank-os напісана з нуля пад гэтыя абмежаванні — выцясняльная шматзадачнасць, аконны менеджэр, файлавы менеджэр і набор праграм — але пры гэтым яна застаецца пазнавальнай для ўсіх, хто вырас на падвойным кліку па іконках.",
+      "highlights": [
+        "Аконны працоўны стол на RP2350 (толькі M2); HSTX HDMI 640×480 4bpp або 320×240 8bpp.",
+        "Выцясняльная шматзадачнасць на FreeRTOS; кампазітар, USB і ўвод выконваюцца ў асобных задачах.",
+        "Файлавы менеджэр, тэрмінал, панэль задач, меню «Пуск», alt-tab, мадальныя дыялогі.",
+        "Падтрымка PS/2-клавіятуры і мышы, а таксама USB HID-клавіятуры і мышы.",
+        "Вывад гуку па I2S.",
+        "PSRAM не абавязковы; пры наяўнасці выкарыстоўваецца для запуску ELF-праграм."
+      ]
+    },
+    "de": {
+      "excerpt": "Ein Desktop im Stil von Windows 95: Fenster, Maus, Dateimanager, Terminal und eigene Programme.",
+      "summary": "Ein Desktop im Stil von Windows 95: Fenster, Maus, Dateimanager, Terminal und eigene Programme.",
+      "history": "Mit dem Start von Windows 95 im August 1995 wurde die Desktop-Metapher — Taskleiste, Startmenü, ziehbare Fenster, modale Dialoge — für zwei Jahrzehnte zur Standardoberfläche im Verbrauchermarkt. Dasselbe auf einem RP2350 zu bauen ist eine andere Aufgabe: 520 KB SRAM, 150-MHz-Cortex-M33, keine MMU, kein Swap. frank-os wurde von Grund auf für diese Randbedingungen geschrieben — präemptives Multitasking, Fenstermanager, Dateimanager und eine kleine App-Suite — und bleibt dabei für alle wiedererkennbar, die mit Doppelklicks auf Icons aufgewachsen sind.",
+      "highlights": [
+        "Fenster-Desktop auf dem RP2350 (nur M2); HSTX-HDMI 640×480 4 bpp / 320×240 8 bpp.",
+        "Präemptives Multitasking auf FreeRTOS; Compositor, USB und Eingabe laufen als getrennte Tasks.",
+        "Dateimanager, Terminal, Taskleiste, Startmenü, Alt-Tab, modale Dialoge.",
+        "PS/2-Tastatur und -Maus sowie USB-HID-Tastatur und -Maus.",
+        "I2S-Audio.",
+        "PSRAM optional — wird für ELF-Apps genutzt, sofern vorhanden."
+      ]
+    }
+  },
+  "screenshots": [
+    "screens/screenshot1.png",
+    "screens/screenshot2.png",
+    "screens/screenshot3.png"
+  ],
+  "entries": [
+    {
+      "id": "os",
+      "title": "frank-os",
+      "description": "Desktop OS for the RP2350 — windowed GUI, file manager, terminal, built-in apps.",
+      "launcher": false
+    }
+  ]
+}

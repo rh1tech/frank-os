@@ -1,0 +1,17 @@
+# Checks frank/ and the release files for the FRANK firmware hub, which picks
+# up new releases by itself: https://github.com/rh1tech/frank-firmware
+name: frank-catalog
+on:
+  release:
+    types: [published, edited]
+  push:
+    paths: ['frank/**', '.github/workflows/frank-catalog.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: rh1tech/frank-firmware@v1
