@@ -20,17 +20,20 @@ The project depends on two external libraries managed as git submodules:
 | Library | Path | Description |
 |---------|------|-------------|
 | [FreeRTOS-Kernel](https://github.com/raspberrypi/FreeRTOS-Kernel) | `lib/FreeRTOS-Kernel` | RTOS kernel (Raspberry Pi fork with RP2350 port) |
-| [DispHSTX](https://github.com/Panda381/DispHSTX) | `lib/DispHSTX` | DVI/VGA scanline renderer for RP2350 HSTX peripheral |
+| [DispHSTX](https://github.com/Panda381/DispHSTX) | `lib/DispHSTX` | HDMI (DVI) and VGA output through the RP2350's HSTX |
 
 These are fetched automatically when cloning with `--recursive`. Additional bundled libraries in `lib/` (helix MP3 decoder, hxcmod tracker, opl FM synth) do not require submodule init.
 
 ## Building the Firmware
 
 ```bash
-git clone --recursive https://github.com/rh1tech/frankos.git
-cd frankos
-./build.sh
+git clone --recursive https://github.com/rh1tech/frank-os.git
+cd frank-os
+./build.sh        # HDMI
+./build.sh VGA    # VGA
 ```
+
+This is a development build: its USB port is the debug console, so USB keyboards do not work in it. `release.sh` turns them on.
 
 The build script creates a clean `build/` directory, runs CMake, and compiles with `make -j4`. Output files appear in `build/`:
 - `frankos.elf` — debug ELF
@@ -38,13 +41,14 @@ The build script creates a clean `build/` directory, runs CMake, and compiles wi
 
 ### CMake Options
 
-Edit `CMakeLists.txt` to adjust:
+Pass them to `cmake` with `-D`:
 
 | Option | Default | Description |
 |--------|---------|-------------|
+| `FRANK_DISPLAY` | `DVI` | `DVI` (HDMI) or `VGA` |
+| `USB_HID_ENABLED` | off | `1`: USB keyboards and mice, no USB debug console |
 | `PSRAM_SPEED` | `166` | PSRAM max frequency in MHz (empty string to disable HW init) |
 | `FLASH_SPEED` | `66` | Flash chip max frequency in MHz |
-| `CPU_CLOCK_MHZ` | `252` | CPU clock (set via `OVERCLOCKING` define) |
 
 ## Building Applications
 
@@ -71,7 +75,7 @@ make -j4
 
 # Flash a specific file
 ./flash.sh build/frankos.elf
-./flash.sh release/frankos_m2_1_00.uf2
+./flash.sh release/frankos_m2_1_04_hdmi.uf2
 ```
 
 The flash script uses `picotool` to load firmware and reboot the device. Hold BOOTSEL on the board to enter USB mass storage mode if picotool can't connect.
@@ -82,23 +86,23 @@ The flash script uses `picotool` to load firmware and reboot the device. Hold BO
 ./release.sh
 ```
 
-Prompts for a version number (MAJOR.MINOR format), updates `version.txt`, builds, and copies the UF2 to `release/frankos_m2_<version>.uf2`.
+Prompts for a version number (MAJOR.MINOR format), updates `version.txt` and builds `release/frankos_m2_<version>_hdmi.uf2` and `release/frankos_m2_<version>_vga.uf2`, both with USB keyboards on.
 
 ## SD Card Setup
 
 1. Format an SD card as FAT32
-2. Copy the contents of `sdcard/` to the root of the SD card:
+2. Copy `fos` and `mos2` from `sdcard/` to the root of the card, and make a `uf2` folder if you want to start other firmware:
    ```
    /fos/       App binaries, .inf files, .ico icons
    /mos2/      MOS2 compatibility utilities
    /uf2/       User firmware files (.uf2, .m2p2) — flashable from Start > Firmware
    ```
-3. Insert the card — it is auto-mounted at boot
+3. Put the card in before you switch the board on
 
 ## Project Structure
 
 ```
-frankos/
+frank-os/
   CMakeLists.txt          Main firmware build
   build.sh                Clean build script
   flash.sh                Flashing script

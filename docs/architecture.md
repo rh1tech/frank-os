@@ -2,18 +2,18 @@
 
 ## Overview
 
-FRANK OS is a FreeRTOS-based desktop operating system for the RP2350 microcontroller. It runs on a single RP2350B chip with 520 KB SRAM, 16 MB flash, optional QSPI PSRAM, and DVI output via the HSTX peripheral.
+FRANK OS is a FreeRTOS-based desktop operating system for the RP2350 microcontroller. It runs on one RP2350 with 520 KB SRAM and 16 MB flash, optional QSPI PSRAM, and HDMI (DVI signal) or VGA output through HSTX.
 
 ## Core Architecture
 
 ```
  Core 0 (FreeRTOS)                    Core 1 (bare metal)
  +--------------------------+         +-------------------+
- | USB task (highest prio)  |         | DispHSTX DVI      |
- | Input task (PS/2 poll)   |         | scanline renderer  |
+ | USB task (highest prio)  |         | DispHSTX          |
+ | Input task               |         | scanline renderer |
  | Compositor task          |         +-------------------+
- | Heartbeat task           |
  | Shell tasks (per window) |
+ | Network task (ESP-01)    |
  | App tasks (ELF binaries) |
  +--------------------------+
 ```
@@ -22,11 +22,11 @@ FRANK OS is a FreeRTOS-based desktop operating system for the RP2350 microcontro
 
 | Task | Priority | Description |
 |------|----------|-------------|
-| **USB** | Highest | TinyUSB CDC serial console |
-| **Input** | 3 | PS/2 keyboard and mouse polling, event routing |
+| **USB** | Highest | USB keyboard and mouse; in a development build, the USB serial console |
+| **Input** | 3 | Keyboard and mouse polling (USB and PS/2), event routing |
 | **Compositor** | 2 | Window manager event dispatch and screen compositing |
-| **Heartbeat** | 1 | LED blink (system alive indicator) |
-| **Shell** | Per-terminal | Command-line interpreter |
+| **Shell** | 1 | Command-line interpreter, one task per terminal |
+| **Network** | 1 | The ESP-01 module |
 | **App** | Per-app | ELF binary execution context |
 
 ## Memory Map
@@ -89,7 +89,7 @@ Used for ELF application memory. Accessed via QSPI on CS1, auto-detected at boot
  DispHSTX library (Core 1)
    |
    v
- HSTX peripheral -> DVI TMDS output -> Monitor
+ HSTX peripheral -> HDMI (DVI signal) or VGA -> Monitor
 ```
 
 Two video modes, hot-swappable during vblank:
@@ -100,7 +100,7 @@ Two video modes, hot-swappable during vblank:
 | Fullscreen | 320x240 @ 60 Hz | 8-bit (256 colors) | 1 px/byte | Emulator apps (Dendy, etc.) |
 
 - **Palette:** RGB565 converted from RGB888 at init, passed to DispHSTX
-- **Mode switch:** `display_request_mode()` reconfigures the DispHSTX vmode descriptor in-place during vblank, no DVI stop/restart needed
+- **Mode switch:** `display_request_mode()` reconfigures the DispHSTX vmode descriptor in-place during vblank, the output does not stop
 - In fullscreen 8bpp mode, the compositor and input tasks are bypassed; the app gets exclusive keyboard and framebuffer access
 
 ## Window Manager
@@ -124,7 +124,7 @@ The compositor runs in its own FreeRTOS task and:
 ### Event Flow
 
 ```
-PS/2 interrupt -> Input task -> Event queue -> Compositor task
+USB or PS/2 -> Input task -> Event queue -> Compositor task
                                                     |
                                          window event_handler()
                                                     |
@@ -144,7 +144,7 @@ FRANK OS loads standalone ARM ELF binaries from the SD card. Apps are compiled a
 The sys_table is a fixed-address array of function pointers at `0x10FFF000`. Apps call OS functions by reading the pointer at a known index and calling through it, so app binaries don't depend on OS binary layout.
 
 Key index ranges:
-- **0-100**: MOS2 core (filesystem, memory, tasks)
+- **0-403**: MOS2 core (filesystem, memory, tasks)
 - **404-442**: FRANK OS GUI (window management, drawing, menus, dialogs, icons)
 - **443-450**: MP3 decoding (Helix) and PCM audio
 - **451-454**: Clipboard
@@ -160,6 +160,9 @@ Key index ranges:
 - **515-521**: Video mode switching and display state
 - **522-528**: Direct framebuffer access, keyboard polling (fullscreen 8bpp apps)
 - **529-535**: SRAM allocator, display_request_mode, volume control
+- **536-537**: Restart, start other firmware
+- **538-550**: Network over the ESP-01
+- **551-554**: Interface language, translated strings, radio button
 
 ### App Lifecycle
 
@@ -193,8 +196,7 @@ Apps can export special symbols:
 
 ## Audio
 
-- **I2S output** via PIO on GPIO 20-21
-- **PWM beeper** on GPIO 22
+- **I2S output** via PIO on GPIO 9 (DATA), 10 (BCLK), 11 (LRCK)
 - **Mixer:** 4 concurrent channels with per-channel resampling, mixed in DMA IRQ handler at 44100 Hz with linear interpolation
 - **Codecs:** Helix MP3, HxCMod tracker, OPL FM synth (MIDI)
 - **Volume:** 5 levels, persisted in settings, controllable from taskbar tray or via `snd_set_volume`/`snd_get_volume`
@@ -225,13 +227,15 @@ src/                    FRANK OS kernel and UI
 
 drivers/                Hardware abstraction
   ps2/                  PS/2 keyboard and mouse (PIO-based)
+  usbhid/               USB keyboard and mouse
+  uart_pio/             PIO UART for the ESP-01
   fatfs/                FatFs filesystem library
   sdcard/               SD card SPI driver (PIO-based)
   psram/                QSPI PSRAM allocator
   audio/                I2S PIO program
 
 lib/                    Third-party libraries (git submodules)
-  DispHSTX/             DVI display driver
+  DispHSTX/             Display driver (HDMI and VGA)
   FreeRTOS-Kernel/      Real-time OS kernel
   helix/                MP3 decoder
   hxcmod/               MOD tracker player
@@ -239,6 +243,6 @@ lib/                    Third-party libraries (git submodules)
 
 apps/                   Standalone applications
   api/frankos-app.h     App development header
-  source/               App source code (14 apps)
+  source/               App source code (15 apps)
   build_apps.sh         Build script
 ```

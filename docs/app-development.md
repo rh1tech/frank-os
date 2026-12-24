@@ -319,14 +319,14 @@ if (scrollbar_event(&sb, event, &new_pos)) {
 
 ### File Associations
 
-Apps can register file type associations through their `.inf` file:
+An app registers the file types it opens in its `.inf` file, `sdcard/fos/<app>.inf`. The first line is the name in the Start menu, the second the extensions (up to 8):
 
 ```
 MyApp
 ext:txt,log,cfg
 ```
 
-When a user opens a `.txt` file, FRANK OS finds MyApp and launches it with `WM_DROPFILES`.
+When someone opens a `.txt` file, FRANK OS starts MyApp and sends it `WM_DROPFILES`.
 
 ### Application Flags
 

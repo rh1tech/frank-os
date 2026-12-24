@@ -139,6 +139,25 @@ API reference for `apps/api/frankos-app.h`. All functions are called through the
 | 533 | `wm_force_full_repaint` | Window management |
 | 534 | `snd_set_volume` | Sound mixer |
 | 535 | `snd_get_volume` | Sound mixer |
+| 536 | `watchdog_reboot` | System |
+| 537 | `system_reboot_to_firmware` | System |
+| 538 | `netcard_wifi_connected` | Network |
+| 539 | `netcard_wifi_ip` | Network |
+| 540 | `netcard_socket_open` | Network |
+| 541 | `netcard_socket_send` | Network |
+| 542 | `netcard_socket_close` | Network |
+| 543 | `netcard_set_data_callback` | Network |
+| 544 | `netcard_set_close_callback` | Network |
+| 545 | `netcard_wifi_join` | Network |
+| 546 | `netcard_wifi_quit` | Network |
+| 547 | `netcard_wifi_scan` | Network |
+| 548 | `netcard_set_wifi_callback` | Network |
+| 549 | `netcard_resolve` | Network |
+| 550 | `netcard_ping` | Network |
+| 551 | `lang_get` | Language |
+| 552 | `L` | Language |
+| 553 | `lang_set` | Language |
+| 554 | `wd_radio` | Controls |
 
 ## Data Types
 
@@ -184,7 +203,7 @@ struct window {
     rect_t           restore_rect;    // saved rect before maximize
     uint8_t          bg_color;        // client area background color
     uint8_t          z_order;         // position in z-stack (0=bottom)
-    char             title[24];       // null-terminated title string
+    char             title[48];       // null-terminated title, UTF-8
     event_handler_t  event_handler;
     paint_handler_t  paint_handler;
     void            *user_data;       // opaque per-window data
@@ -227,14 +246,14 @@ typedef struct {
 } menu_bar_t;
 
 typedef struct {
-    char        title[12];
+    char        title[24];           // UTF-8
     uint8_t     accel_key;
     uint8_t     item_count;          // up to MENU_MAX_ITEMS (8)
     menu_item_t items[MENU_MAX_ITEMS];
 } menu_def_t;
 
 typedef struct {
-    char     text[20];
+    char     text[32];               // UTF-8
     uint16_t command_id;
     uint8_t  flags;                  // MIF_SEPARATOR, MIF_DISABLED
     uint8_t  accel_key;
@@ -248,6 +267,8 @@ typedef struct {
     char     path[32];
     uint8_t  icon[256];              // 16x16 icon data
     bool     has_icon;
+    uint8_t  icon32[FA_ICON32_SIZE]; // 32x32 icon data
+    bool     has_icon32;
     char     exts[8][8];             // registered extensions
     uint8_t  ext_count;
 } fa_app_t;
@@ -269,7 +290,9 @@ typedef struct {
 | `WF_DIRTY` | 7 | Needs repaint |
 | `WF_MENUBAR` | 8 | Has menu bar |
 | `WF_FRAME_DIRTY` | 9 | Decorations need repaint |
+| `WF_SUSPENDED` | 10 | The app's task is suspended |
 | `WF_FULLSCREENABLE` | 11 | Supports fullscreen toggle |
+| `WF_HIDE_CURSOR` | 12 | No mouse cursor over the client area |
 
 ### Window States (`WS_*`)
 

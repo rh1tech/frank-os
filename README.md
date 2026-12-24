@@ -1,10 +1,10 @@
 # FRANK OS
 
-Official page: **[frank.rh1.tech](https://frank.rh1.tech/)** — hub for all FRANK boards and firmware.
+Official page: **[frank2350.com](https://frank2350.com/os)**, the site of all FRANK boards and firmware.
 
-Desktop operating system for the RP2350 microcontroller. Windowed GUI with mouse, terminal, file manager, and apps, all in 520 KB of SRAM.
+A desktop operating system for the RP2350 microcontroller: windows, a mouse, a file manager, a terminal and programs of its own, in 520 KB of SRAM.
 
-Built on FreeRTOS with DVI video output, PS/2 keyboard and mouse input, SD card storage, and optional PSRAM for application memory. Compatible with [Murmulator OS 2](https://github.com/DnCraptor/murmulator-os2) applications.
+It is built on FreeRTOS. The picture goes to HDMI or VGA, the keyboard and the mouse are USB or PS/2, and programs load from the SD card into PSRAM. Programs for [Murmulator OS 2](https://github.com/DnCraptor/murmulator-os2) run in its terminal.
 
 ![Desktop with file manager and terminal](images/screenshot1.png)
 
@@ -16,8 +16,9 @@ Built on FreeRTOS with DVI video output, PS/2 keyboard and mouse input, SD card 
 
 - Windows 95-style desktop on a microcontroller: window management, menus, dialogs, multitasking
 - Loads standalone ELF apps from SD card via a stable syscall table (binary-compatible across firmware updates)
-- 14 built-in apps: text editor, drawing program, card games, MP3 player, video player, NES emulator, ZX Spectrum emulator, BASIC interpreter, and more
-- Dual-core: Core 0 runs FreeRTOS (UI, input, apps), Core 1 does real-time DVI scanline rendering
+- 16 programs: text editor, drawing program, games, music and video players, NES and ZX Spectrum emulators, BASIC, a web browser, network tools and more
+- English and Russian interface
+- Dual-core: Core 0 runs FreeRTOS (UI, input, apps), Core 1 draws the picture
 - Hard fault recovery with crash dumps that survive warm resets
 
 ## Desktop Environment
@@ -78,7 +79,7 @@ Built on FreeRTOS with DVI video output, PS/2 keyboard and mouse input, SD card 
 - Save-under overlay technique for flicker-free cursor movement
 
 ### Control Panel
-Four settings applets accessible from the Start menu:
+Five applets, under Start > Settings > Control Panel:
 
 | Applet | Settings |
 |--------|----------|
@@ -86,36 +87,43 @@ Four settings applets accessible from the Start menu:
 | **System** | CPU frequency, PSRAM size, uptime, kernel info (read-only) |
 | **Mouse** | Double-click speed (200-800ms slider with test area) |
 | **Frequencies** | CPU clock (252/378/504 MHz), PSRAM clock (default/133/166 MHz) |
+| **Language** | English or Russian |
 
 All settings persist to `/fos/settings.dat` on the SD card.
 
-## Built-in Shell
+## Command lines
 
-The Terminal runs PShell, an interactive command interpreter. It can also launch MOS2-compatible console applications directly from the SD card.
+There are two. **Terminal** (Win+T) has a few commands of its own and runs the programs in `/mos2/`:
 
 | Command | Description |
 |---------|-------------|
-| `ls` | List directory (`-a` for hidden files) |
-| `cd` | Change directory |
-| `cat` | Display file contents (`-p` to paginate) |
-| `cp` | Copy a file |
-| `mv` | Rename a file or directory |
-| `rm` | Remove file or directory (`-r` for recursive) |
-| `mkdir` | Create a directory |
-| `hex` | Hexdump (`-p` to paginate) |
+| `help` | List these commands |
+| `ls`, `dir` | List a directory |
+| `cd`, `pwd` | Change to a directory (full path); show the current one |
+| `clear`, `cls` | Clear the screen |
+| `free` | Show free memory |
+| `mount` | Try the SD card again |
+| `reboot` | Restart the board |
+
+**PShell**, in the Programs menu, has more built in:
+
+| Command | Description |
+|---------|-------------|
+| `ls`, `cd`, `mkdir` | List (`-a` for hidden files), change, create a directory |
+| `cat`, `hex` | Show a file as text or as a hexdump (`-p` to paginate) |
+| `cp`, `mv`, `rm` | Copy, rename, delete (`-r` for recursive) |
 | `cc` | Compile and run a C source file |
-| `vi` | Edit files with vi |
-| `tar` | Manage tar archives |
-| `clear` | Clear the screen |
-| `version` | Display shell version |
-| `news` | What's new in this release |
+| `vi` | Edit a file |
+| `tar` | Pack and unpack tar archives |
+| `status` | Space on the card |
+| `clear`, `version`, `news`, `quit` | Clear the screen, version, what's new, leave |
 
 ## Applications
 
-FRANK OS ships with 14 standalone applications:
+FRANK OS comes with 16 programs. Terminal is part of the system; the other 15 are files in `/fos/`:
 
 ### Terminal
-VT100 terminal emulator with multiple concurrent instances, each running its own shell session. Supports 16-color text, cursor movement, SGR escape sequences, and a 70x20 character grid (80x30 in fullscreen with Alt+Enter). Runs built-in shell commands and launches MOS2-compatible console applications from the SD card. The `sdcard/mos2/` directory includes 50+ command-line utilities (hex editor, file tools, benchmarks, and more).
+VT100 terminal emulator with multiple concurrent instances, each running its own shell session. Supports 16-color text, cursor movement, SGR escape sequences, and a 70x20 character grid (80x30 in fullscreen with Alt+Enter). It has a few commands of its own and runs the Murmulator OS 2 programs in `/mos2/`: a two-panel file manager, file tools, Tiny BASIC, benchmarks and more.
 
 ### Notepad
 Text editor with menu bar, clipboard, find/replace, and syntax highlighting. Supports C, C++, and INI highlighting modes. Includes a Dev menu for compiling and running C source files directly.
@@ -151,7 +159,13 @@ MPEG-1 video playback application. Plays `.mpg` files from the SD card with dith
 PicoMite BASIC interpreter running as a windowed GUI application. Supports traditional BASIC syntax with file I/O, graphics commands, and sound.
 
 ### PShell
-The interactive shell that runs inside the terminal. Built-in commands for file operations, a vi text editor, a C compiler (`cc`), and tar archive management.
+A second command line, with a vi editor, a C compiler (`cc`) and tar built in.
+
+### Manul
+Text web browser for HTTP and HTTPS pages, over an ESP-01 module with [frank-netcard](https://github.com/rh1tech/frank-netcard).
+
+### NetTools
+Network tools for the same WiFi module.
 
 ### Kickstart
 UF2 firmware launcher for loading and managing firmware files. Lists `.uf2` and `.m2p2` files from the SD card and flashes them to the RP2350's lower flash region for execution on next boot.
@@ -193,33 +207,35 @@ Applications register the file extensions they handle via `.inf` metadata files.
 | **Alt+Space** | System menu (Restore, Move, Size, Minimize, Maximize, Close) |
 | **Alt+F4** | Close focused window |
 | **Alt+Enter** | Toggle fullscreen (terminal) |
+| **Alt+Shift** | English or Russian keyboard (when the system is set to Russian) |
 | **Alt+Letter** | Open menu (e.g. Alt+F for File) |
 
 ## Display
 
 - **Desktop mode:** 640x480 at 60 Hz, 4-bit paletted (16 colors)
 - **Fullscreen mode:** 320x240 at 60 Hz, 8-bit paletted (256 colors), for emulator apps
-- **Output:** DVI via RP2350 HSTX peripheral
-- **Rendering:** Core 1 does real-time DVI scanline output via DispHSTX
-- Video mode hot-swap during vblank (no DVI restart needed)
+- **Output:** HDMI (a DVI signal, without sound) or VGA, through the RP2350's HSTX. Each has its own `.uf2`
+- **Rendering:** Core 1 draws every line with DispHSTX
+- The video mode changes during vblank, without losing the signal
 
 ## Supported Board
 
-FRANK OS targets the [**FRANK M2**](https://github.com/rh1tech/frank) board — an RP2350B-based development board with DVI output, PS/2 ports, SD card slot, and PSRAM.
+FRANK OS runs on boards with the M2 GPIO layout: [FRANK PGA, FRANK Oldskool and FRANK Mini](https://frank2350.com/hardware), and Murmulator 2.0.
 
-- **MCU:** RP2350B (QFN-80, 48 GPIO)
+- **MCU:** RP2350A or RP2350B
 - **Flash:** 16 MB
-- **PSRAM:** QSPI (optional, auto-detected)
-- **Video:** DVI via HSTX peripheral
-- **Input:** PS/2 keyboard + PS/2 mouse
+- **PSRAM:** QSPI, found automatically. Without it the bigger programs do not fit
+- **Video:** HDMI or VGA
+- **Input:** USB or PS/2 keyboard and mouse
 - **Storage:** SD card (SPI mode)
-- **Audio:** I2S stereo + PWM beeper
+- **Audio:** I2S stereo
+- **Network:** ESP-01 with frank-netcard (optional). Release 1.04 finds it on GPIO20/21, that is on FRANK Mini. The code after 1.04 uses GPIO38/39 (FRANK PGA and Oldskool) by default and lets you choose the pins in Start > Settings > Network
 
 > **Note:** The M1 board layout is no longer supported. FRANK OS builds exclusively for the M2 GPIO layout.
 
 ## GPIO Pinout (M2 Layout)
 
-### DVI (HSTX)
+### HDMI (HSTX)
 | Signal | GPIO |
 |--------|------|
 | CLK-   | 12   |
@@ -230,6 +246,8 @@ FRANK OS targets the [**FRANK M2**](https://github.com/rh1tech/frank) board — 
 | D1+    | 17   |
 | D2-    | 18   |
 | D2+    | 19   |
+
+The VGA version uses the same pins.
 
 ### PS/2 Keyboard
 | Signal | GPIO |
@@ -262,9 +280,9 @@ FRANK OS targets the [**FRANK M2**](https://github.com/rh1tech/frank) board — 
 ### Audio
 | Signal | GPIO |
 |--------|------|
-| I2S DATA | 20 |
-| I2S CLK  | 21 |
-| Beeper   | 22 |
+| I2S DATA | 9  |
+| I2S BCLK | 10 |
+| I2S LRCK | 11 |
 
 ## Architecture
 
@@ -272,14 +290,14 @@ FreeRTOS tasks on Core 0:
 
 | Task | Priority | Description |
 |------|----------|-------------|
-| **USB** | Highest | TinyUSB CDC serial console |
-| **Input** | 3 | PS/2 keyboard/mouse polling and event routing |
+| **USB** | Highest | USB keyboard and mouse; in a development build, the USB serial console |
+| **Input** | 3 | Keyboard and mouse polling, event routing |
 | **Compositor** | 2 | Window manager event dispatch and screen compositing |
-| **Heartbeat** | 1 | LED blink (system alive indicator) |
-| **Shell** (per terminal) | -- | Command-line interpreter |
+| **Shell** (per terminal) | 1 | Command-line interpreter |
+| **Network** | 1 | The ESP-01 module |
 | **App** (per ELF) | -- | Standalone application task |
 
-Core 1 runs the DispHSTX DVI scanline renderer.
+Core 1 runs the DispHSTX scanline renderer.
 
 ### Memory
 
@@ -316,7 +334,7 @@ The following libraries are pulled automatically via `git clone --recursive` or 
 | Library | Path | Description |
 |---------|------|-------------|
 | [FreeRTOS-Kernel](https://github.com/raspberrypi/FreeRTOS-Kernel) | `lib/FreeRTOS-Kernel` | RTOS kernel (Raspberry Pi fork with RP2350 port) |
-| [DispHSTX](https://github.com/Panda381/DispHSTX) | `lib/DispHSTX` | DVI/VGA scanline renderer for RP2350 HSTX peripheral |
+| [DispHSTX](https://github.com/Panda381/DispHSTX) | `lib/DispHSTX` | HDMI (DVI) and VGA output through the RP2350's HSTX |
 
 Additional libraries in `lib/` (helix, hxcmod, opl) are bundled directly and do not require submodule init.
 
@@ -324,16 +342,19 @@ Additional libraries in `lib/` (helix, hxcmod, opl) are bundled directly and do 
 
 ```bash
 # Clone with submodules (FreeRTOS-Kernel + DispHSTX):
-git clone --recursive https://github.com/rh1tech/frankos.git
-cd frankos
+git clone --recursive https://github.com/rh1tech/frank-os.git
+cd frank-os
 
 # If you already cloned without --recursive, fetch submodules separately:
 git submodule update --init --recursive
 
 # Set SDK path and build:
 export PICO_SDK_PATH=/path/to/pico-sdk
-./build.sh
+./build.sh        # HDMI
+./build.sh VGA    # VGA
 ```
+
+`build.sh` makes a development build: its USB port is the debug console, so USB keyboards do not work in it. `./release.sh` builds the HDMI and VGA files with USB keyboards on.
 
 ### Flashing
 
@@ -354,14 +375,14 @@ Compiled apps (binaries, `.inf` metadata, `.ico` icons) are placed directly in `
 ## SD Card Setup
 
 1. Format an SD card as FAT32
-2. Copy the contents of `sdcard/` to the root of the card
-3. Insert the card — it is auto-mounted at boot
+2. Copy `fos` and `mos2` from `sdcard/` to the root of the card
+3. Put the card in before you switch the board on
 
 ## Requirements
 
-- [FRANK M2](https://github.com/rh1tech/frank) board (or any RP2350B board with matching pinout)
-- PS/2 keyboard and mouse
-- DVI monitor
+- FRANK PGA, FRANK Oldskool, FRANK Mini, or another board with the M2 pinout
+- USB or PS/2 keyboard and mouse
+- HDMI or VGA monitor
 - FAT32-formatted SD card
 
 ## Documentation
@@ -389,7 +410,7 @@ Third-party components retain their original licenses (MIT, BSD-3-Clause, ISC, A
 
 - **[Murmulator OS 2](https://github.com/DnCraptor/murmulator-os2)** by DnCraptor (GPL-3.0) — application loading, system table, shell, and POSIX compatibility layer
 - **[FreeRTOS](https://github.com/FreeRTOS/FreeRTOS-Kernel)** by Amazon Web Services (MIT) — real-time kernel for task scheduling
-- **[DispHSTX](https://github.com/Panda381/DispHSTX)** by Miroslav Nemecek (BSD-3-Clause) — DVI display driver for RP2350 HSTX
+- **[DispHSTX](https://github.com/Panda381/DispHSTX)** by Miroslav Nemecek (BSD-3-Clause) — display driver for the RP2350's HSTX
 - **[FatFs](http://elm-chan.org/fsw/ff/)** by ChaN (BSD-style) — FAT filesystem for SD card access
 - **[Pico SDK](https://github.com/raspberrypi/pico-sdk)** by Raspberry Pi Ltd. (BSD-3-Clause) — hardware abstraction for RP2350
 - **Helix MP3 Decoder** (RealNetworks) — fixed-point MP3 decoding
