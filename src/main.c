@@ -624,6 +624,13 @@ void spawn_control_panel(void) {
     g_video_dirty = true;
 }
 
+/* Navigator reads the folder as it opens, which takes more stack than the
+ * input task has: the start menu and the desktop ask the compositor for it. */
+void spawn_navigator(void) {
+    g_spawn_navigator_pending = true;
+    g_video_dirty = true;
+}
+
 void spawn_network_settings(void) {
     g_spawn_network_settings_pending = true;
     g_video_dirty = true;
@@ -1181,7 +1188,7 @@ int main(void) {
 #else
     xTaskCreate(usb_service_task, "usb", 256, NULL, configMAX_PRIORITIES - 1, NULL);
 #endif
-    xTaskCreate(input_task, "input", 1024, NULL, 3, NULL);
+    xTaskCreate(input_task, "input", 2048, NULL, 3, NULL);
     xTaskCreate(compositor_task, "compositor", 4096, NULL, 2, NULL);
 
     // xTaskCreate leaves BASEPRI raised (ulCriticalNesting = 0xaaaaaaaa by design).

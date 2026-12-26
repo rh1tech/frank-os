@@ -607,7 +607,8 @@ static void dt_show_context_menu(int16_t sx, int16_t sy, bool on_shortcut) {
 static void dt_launch_shortcut(desktop_shortcut_t *sc) {
     if (sc->is_app) {
         if (strcmp(sc->path, DESKTOP_BUILTIN_NAVIGATOR) == 0) {
-            spawn_filemanager_window();
+            extern void spawn_navigator(void);
+            spawn_navigator();
         } else if (strcmp(sc->path, DESKTOP_BUILTIN_TERMINAL) == 0) {
             extern void spawn_terminal_window(void);
             spawn_terminal_window();

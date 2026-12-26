@@ -462,6 +462,7 @@ bool startmenu_is_open(void) {
 /* Declared in main.c */
 extern void spawn_terminal_window(void);
 extern void spawn_control_panel(void);
+extern void spawn_navigator(void);
 extern void spawn_network_settings(void);
 extern void spawn_clock_settings(void);
 
@@ -496,8 +497,8 @@ static void execute_sub_item(int index) {
         }
         launch_elf_app(fos_apps[index].path);
     } else if (index == fos_app_count) {
-        /* FRANK Navigator */
-        spawn_filemanager_window();
+        /* FRANK Navigator, on the compositor task */
+        spawn_navigator();
     } else {
         /* Terminal (last item) */
         wm_set_pending_icon(fn_icon16_terminal_get());
