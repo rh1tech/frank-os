@@ -233,7 +233,7 @@ FRANK OS runs on boards with the M2 GPIO layout: [FRANK PGA, FRANK Oldskool and 
 - **Input:** USB or PS/2 keyboard and mouse
 - **Storage:** SD card (SPI mode)
 - **Audio:** I2S stereo
-- **Network:** ESP-01 with frank-netcard (optional). Release 1.04 finds it on GPIO20/21, that is on FRANK Mini. The code after 1.04 uses GPIO38/39 (FRANK PGA and Oldskool) by default and lets you choose the pins in Start > Settings > Network
+- **Network:** ESP-01 with frank-netcard (optional). GPIO38/39 (FRANK PGA and Oldskool) by default; choose other pins, such as FRANK Mini's GPIO20/21, in Start > Settings > Network
 
 > **Note:** The M1 board layout is no longer supported. FRANK OS builds exclusively for the M2 GPIO layout.
 

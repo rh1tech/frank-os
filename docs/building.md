@@ -75,7 +75,7 @@ make -j4
 
 # Flash a specific file
 ./flash.sh build/frankos.elf
-./flash.sh release/frankos_m2_1_04_hdmi.uf2
+./flash.sh release/frankos_m2_1_05_hdmi.uf2
 ```
 
 The flash script uses `picotool` to load firmware and reboot the device. Hold BOOTSEL on the board to enter USB mass storage mode if picotool can't connect.
