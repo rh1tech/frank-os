@@ -79,7 +79,7 @@ It is built on FreeRTOS. The picture goes to HDMI or VGA, the keyboard and the m
 
 ### Mouse Cursors
 - Arrow (default), resize N-S, resize E-W, resize NW-SE, resize NE-SW, hourglass (wait)
-- Cursor bitmaps extracted from Windows 95 `.cur` files
+- Its own mouse cursors, drawn by `tools/mkcursors.py`
 - Save-under overlay technique for flicker-free cursor movement
 
 ### Control Panel
@@ -194,7 +194,7 @@ Applications register the file extensions they handle via `.inf` metadata files.
 - I2S stereo output via PIO with DMA ping-pong buffering
 - 4 concurrent sound channels
 - Volume control (5 levels, persisted in settings)
-- Startup sound (Windows 95 WAV)
+- Its own startup chime, made by `tools/mkchime.py`
 - MP3 playback (Helix fixed-point decoder)
 - MOD tracker playback (HxCMod)
 - MIDI/OPL FM synthesis
