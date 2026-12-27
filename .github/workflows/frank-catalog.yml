@@ -3,7 +3,7 @@
 name: frank-catalog
 on:
   release:
-    types: [published, edited]
+    types: [published]
   push:
     paths: ['frank/**', '.github/workflows/frank-catalog.yml']
   workflow_dispatch:
