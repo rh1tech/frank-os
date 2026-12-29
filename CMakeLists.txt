@@ -29,6 +29,9 @@ project(frankos C CXX ASM)
 set(CMAKE_C_STANDARD 11)
 set(CMAKE_CXX_STANDARD 20)
 
+# TinyUSB from frank-sdk (its VENDORED.md): the Pico SDK's own host driver panics
+# on a USB error, and goes deaf to a device after one lost ACK
+set(PICO_TINYUSB_PATH ${CMAKE_CURRENT_LIST_DIR}/drivers/tinyusb)
 pico_sdk_init()
 
 # Tell FreeRTOS port where to find FreeRTOSConfig.h

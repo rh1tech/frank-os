@@ -19,6 +19,7 @@
 #include "tusb.h"
 #ifdef USB_HID_ENABLED
 #include "usbhid.h"
+extern void hcd_rp2040_in_listen(void);   /* drivers/tinyusb */
 #endif
 #include "FreeRTOS.h"
 #include "task.h"
@@ -377,6 +378,7 @@ static void usb_service_task(void *params) {
     for (;;) {
 #ifdef USB_HID_ENABLED
         tuh_task();
+        hcd_rp2040_in_listen();   /* a device muted by a lost ACK is heard again */
 #else
         tud_task();
 #endif
@@ -1184,7 +1186,7 @@ int main(void) {
 #endif
 
 #ifdef USB_HID_ENABLED
-    xTaskCreate(usb_service_task, "usb", 512, NULL, configMAX_PRIORITIES - 1, NULL);
+    xTaskCreate(usb_service_task, "usb", 1024, NULL, configMAX_PRIORITIES - 1, NULL);
 #else
     xTaskCreate(usb_service_task, "usb", 256, NULL, configMAX_PRIORITIES - 1, NULL);
 #endif
