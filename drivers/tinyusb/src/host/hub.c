@@ -433,6 +433,8 @@ bool hub_xfer_cb(uint8_t daddr, uint8_t ep_addr, xfer_result_t result, uint32_t 
   return true;
 }
 
+uint32_t hub_port_errors; // frank-sdk: ports the hub took down itself (the "keys" command)
+
 static void process_new_status(tuh_xfer_t* xfer) {
   const uint8_t daddr = xfer->daddr;
 
@@ -493,6 +495,7 @@ static void process_new_status(tuh_xfer_t* xfer) {
       break;
 
     case STATE_PORT_ERROR: {
+      hub_port_errors++;
       hcd_event_t event = {
         .rhport     = usbh_get_rhport(daddr),
         .event_id   = HCD_EVENT_DEVICE_REMOVE,

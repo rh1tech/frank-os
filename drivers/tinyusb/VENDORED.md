@@ -19,7 +19,8 @@ What the patches give frank-sdk:
 - `class/hid/hid_host.c`: GET_REPORT completes with the length received
 
 frank-sdk's own: grep "frank-sdk":
-- `portable/raspberrypi/rp2040/hcd_rp2040.c`: `hcd_rp2040_in_listen()`: a
-  silent interrupt IN endpoint also listens on the other data toggle
-  (docs/gotchas/usb-lost-ack-toggle.md); `hcd_rp2040_dump()`: the endpoints as
+- `portable/raspberrypi/rp2040/hcd_rp2040.c`: `hcd_rp2040_in_toggle()`: a
+  silent pad asked on the other data toggle; `hcd_rp2040_in_listen()`: the same
+  for every silent endpoint, off, for tests (docs/gotchas/usb-lost-ack-toggle.md);
+  an aborted interrupt transfer takes its data toggle back; `hcd_rp2040_dump()`: the endpoints as
   the hardware has them
